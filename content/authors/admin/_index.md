@@ -157,4 +157,4 @@ awards:
   - Follow my research [Google Scholar (Citations 280+)](https://scholar.google.com/citations?user=hk_I6_IAAAAJ&hl=en)
   - Best Paper Honorable Mention at **CHI’21** [(Paper)](https://dl.acm.org/doi/fullHtml/10.1145/3411764.3445154)
   - Read my recent work [FocalLens](https://arxiv.org/abs/2604.14456) [(Live Demo)](https://focal-lens.github.io/) and [FogSense](https://hridoy100.github.io/FOGSense/)
-  - Strong foundation in software engineering, machine learning, human-computer interaction, and health informatics; passionate about designing LLM-powered and data-driven systems
+  - Strong foundation in software engineering, machine learning, and human-computer interaction.
