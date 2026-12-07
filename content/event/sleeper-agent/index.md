@@ -43,14 +43,10 @@ links:
   - type: custom
     label: 'Paper (arXiv)'
     url: https://arxiv.org/abs/2106.08970
-  - type: custom
-    label: 'Project Page'
-    url: /project/sleeper-agent/
 
 slides: ""
 
-projects:
-  - sleeper-agent
+projects: []
 ---
 
 Paper presentation at the **University of Iowa** on *Sleeper Agent: Scalable Hidden Trigger Backdoors for Neural Networks Trained from Scratch* (Souri, Fowl, Chellappa, Goldblum, Goldstein, **NeurIPS 2022**).
@@ -62,4 +58,14 @@ Paper presentation at the **University of Iowa** on *Sleeper Agent: Scalable Hid
 - How the backdoor transfers across architectures (ResNet, MobileNet, VGG) and scales to ImageNet
 - Why defenses such as activation clustering, spectral signatures, STRIP and Neural Cleanse largely fail to catch it
 
-See the [project page](/project/sleeper-agent/) for more details.
+### Attack pipeline
+
+{{< figure src="/media/sleeper-agent-overview.png" alt="Sleeper Agent High-Level Overview" >}}
+
+Poisoned samples are optimized so their training gradients match the gradient of a patched source image. High-influence samples are picked by gradient norm, and poison optimization is interleaved with short retraining of a surrogate model so the attack stays effective as the victim model evolves.
+
+### Backdoor activation
+
+{{< figure src="/media/sleeper-agent-trigger.png" alt="Hidden Trigger Backdoor Activation" >}}
+
+At inference time, adding the small trigger patch to any clean source image makes the model predict the attacker's target label, while clean inputs are still classified correctly.
