@@ -87,11 +87,23 @@ sections:
         - **Dec 2022** · Presented my first-author paper at [IEEE ICECE 2022](/event/icece-2022/).
     design:
       columns: '1'
-  - block: resume-awards
+  - block: collection
     id: awards
     content:
-      title: Awards & Honors
-      username: admin
+      title: Awards & Achievements
+      count: 0
+      filters:
+        folders:
+          - event
+        tags:
+          - Achievement
+      archive:
+        enable: true
+        text: See all awards
+        link: experience/
+    design:
+      view: article-grid
+      columns: 3
   - block: collection
     id: talks
     content:

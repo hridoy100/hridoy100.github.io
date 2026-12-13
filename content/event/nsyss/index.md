@@ -25,7 +25,6 @@ authors:
   - admin
 
 tags:
-  - Talk
   - Achievement
   - Bioinformatics
 
