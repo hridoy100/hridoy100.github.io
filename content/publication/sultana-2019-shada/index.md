@@ -13,8 +13,6 @@ publication_types:
 - paper-conference
 publication: '*Proceedings of the tenth international conference on information and
   communication technologies and development*'
-featured: true
-weight: 40
 tags:
   - ICTD
   - Feminist-HCI, 
@@ -37,4 +35,8 @@ rural women’s user-experiences with it. Drawing upon our
 discovery of the set of gender specific and culturally contextual problems, this paper also discusses several design and
 policy interventions to ensure a better Information and Communication Technology (ICT) access for the rural women in
 Bangladesh.'
+
+featured: true
+weight: 7
+
 ---

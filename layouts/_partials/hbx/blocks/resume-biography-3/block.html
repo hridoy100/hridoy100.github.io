@@ -1,6 +1,6 @@
 {{/* Hugo Blox: Biography 3 — site override (v0.10.0 base).
    Changes: Interests moved under the social icons in the left column,
-   CV button on the About heading row, tighter right column, compact education cards with optional institution logos (education[].logo, under assets/media). Styles in assets/css/custom.css (.hero-*). */}}
+   CV button on the About heading row, a highlights strip (author `highlights`) under the bio, tighter right column, compact education cards with optional institution logos (education[].logo, under assets/media). Styles in assets/css/custom.css (.hero-*). */}}
 {{/* Documentation: https://hugoblox.com/blocks/ */}}
 {{/* License: https://github.com/HugoBlox/hugo-blox-builder/blob/main/LICENSE.md */}}
 
@@ -186,6 +186,20 @@
             </div>
           </div>
         </div>
+        {{ end }}
+
+        {{/* Highlights strip: headline numbers from the author's `highlights` list */}}
+        {{ with $person.highlights }}
+        <ul class="hero-highlights" aria-label="Highlights">
+          {{ range . }}
+          <li class="hero-highlight">
+            {{ with .url }}<a href="{{ . | relLangURL }}" class="hero-highlight-link">{{ end }}
+              <span class="hero-highlight-value">{{ .value | emojify }}</span>
+              <span class="hero-highlight-label">{{ .label | markdownify | emojify }}</span>
+            {{ if .url }}</a>{{ end }}
+          </li>
+          {{ end }}
+        </ul>
         {{ end }}
 
         {{/* Education Section */}}

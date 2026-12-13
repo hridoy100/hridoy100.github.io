@@ -15,8 +15,6 @@ publication_types:
   - article-journal
 publication: '*JMIR Formative Research*'
 
-featured: true
-weight: 20
 
 tags:
   - HCI
@@ -56,4 +54,8 @@ Conclusions: While some of the factors (e.g., academics) were reported in prior
   part of the world."
 
 summary: This study investigates the social determinants of mental health among undergraduate students in Bangladesh, a developing nation. Over 21 days, 38 students from seven universities used an app to self-monitor their mood, revealing key mental health influencers like academics, family, job/economics, relationships, and religion. The app allowed participants to track mood patterns linked to specific conversations, helping them recognize and adjust behaviors affecting their mental health. Findings highlight unique factors in the Global South, providing insights for culturally tailored mental health interventions.
+
+featured: true
+weight: 6
+
 ---

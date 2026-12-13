@@ -14,7 +14,22 @@ superuser: true
 highlight_name: true
 
 # Role/position/tagline
-role: Graduate Teaching Assistant
+role: Graduate Researcher in Computer Science
+
+# Headline numbers shown as a strip in the homepage hero
+# (rendered by layouts/_partials/hbx/blocks/resume-biography-3/block.html).
+highlights:
+  - value: '280+'
+    label: Google Scholar citations
+    url: https://scholar.google.com/citations?user=hk_I6_IAAAAJ&hl=en
+  - value: '10+'
+    label: publications in ML, HCI and bioinformatics
+    url: /publication/
+  - value: '5 yrs'
+    label: building production software in industry
+    url: /experience/
+  - value: '5,000+'
+    label: students on Sohopathi, which I co-founded
 
 #avatar:
 #  image: avatar.jpg
@@ -133,28 +148,46 @@ languages:
     percent: 85
 
 awards:
-  - title: Best Paper Honorable Mention – CHI’21 (_Unmochon_)
+  - title: Best Paper Honorable Mention – ACM CHI 2021
     date: '2021-11-25'
-    awarder: CHI Conference
-  - title: 1st Runner-up – 7th NSysS Poster (later ICECE’22)
-    date: '2021-01-01'
-    awarder: NSysS
+    date_start: '2021-11-25'
+    awarder: ACM CHI Conference
+    url: /publication/sultana-2021-unmochon/
+    summary: For _Unmochon_, a tool to combat online sexual harassment. Given to the top 5% of CHI papers.
+  - title: 1st Runner-up – 7th NSysS Poster Competition
+    date: '2020-11-09'
+    date_start: '2020-11-09'
+    awarder: NSysS 2020, BUET
+    url: /event/nsyss/
+    summary: _A Heuristic for Maximum Greedy Consensus Tree Problem_, later published at IEEE ICECE 2022.
+  - title: Udvash Merit Scholarship
+    date: '2015-12-31'
+    date_start: '2015-12-31'
+    awarder: Udvash
+    url: /event/udvash-scholarship/
+  - title: Runner-up – National Science Olympiad
+    date: '2015-11-29'
+    date_start: '2015-11-29'
+    awarder: Bangladesh Academy of Sciences
+    url: /event/national-science-olympiad/
   - title: 15th Nationwide – BUET Admission Test
     date: '2015-11-27'
+    date_start: '2015-11-27'
     awarder: BUET
-  - title: _Runner-up_ – National Science Olympiad Bangladesh
-    date: '2015-02-01'
-    awarder: DU
-  - title: _Finalist_ - Physics Olympiad Bangladesh
-    date: '2015-01-01'
-    awarder: DU
-  - title: _Finalist_ – Chemistry Olympiad Bangladesh
+  - title: National Finalist & Medalist – Bangladesh Physics Olympiad
+    date: '2014-12-01'
+    date_start: '2014-12-01'
+    awarder: Bangladesh Physics Olympiad
+    url: /event/physics-olympiad/
+  - title: National Finalist – Bangladesh Chemistry Olympiad
     date: '2013-02-01'
+    date_start: '2013-02-01'
     awarder: DU
-    
 
 ---
-  - Follow my research [Google Scholar (Citations 280+)](https://scholar.google.com/citations?user=hk_I6_IAAAAJ&hl=en)
-  - Best Paper Honorable Mention at **CHI’21** [(Paper)](https://dl.acm.org/doi/fullHtml/10.1145/3411764.3445154)
-  - Read my recent work [FocalLens](https://arxiv.org/abs/2604.14456) [(Live Demo)](https://focal-lens.github.io/) and [FogSense](https://hridoy100.github.io/FOGSense/)
-  - Strong foundation in software engineering, machine learning, and human-computer interaction.
+
+I'm a graduate researcher in Computer Science at the University of Iowa, working on machine learning and the people who use it.
+
+My most recent work is [FocalLens](https://arxiv.org/abs/2604.14456) ([live demo](https://focal-lens.github.io/)), an LLM-powered interface for analyzing whose perspective a story is told through. Before that I built [FOGSense](https://hridoy100.github.io/FOGSense/), which detects freezing of gait in Parkinson's patients from wearable sensors using federated learning, and a [gradient inversion attack](/project/gradient-inversion-attack/) that reconstructs private training data from federated learning updates. My **10+ publications** span ML, HCI and bioinformatics, with **[280+ citations](https://scholar.google.com/citations?user=hk_I6_IAAAAJ&hl=en)**.
+
+Before grad school I spent five years building production software: billing and IVR systems handling **10K+ transactions per second** at REVE Systems, and ML-driven automation at MarginEdge. I also co-founded **Sohopathi**, a peer-learning platform with **5,000+ students**.

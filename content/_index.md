@@ -74,14 +74,34 @@ sections:
     design:
       view: article-grid
       columns: 3
+  - block: markdown
+    id: news
+    content:
+      title: News
+      text: |-
+        - **Dec 2026** · Presented [Janus](/event/janus-5g-ran/) (ACM MobiCom ’23): verified eBPF codelets for real-time 5G RAN analytics and control.
+        - **Apr 2026** · [FocalLens](https://arxiv.org/abs/2604.14456), my first-author paper on LLM-assisted analysis of narrative perspective, is on arXiv. Try the [live demo](https://focal-lens.github.io/).
+        - **Oct 2025** · Presented [Sleeper Agent](/event/sleeper-agent/) (NeurIPS ’22): hidden-trigger backdoors in neural networks.
+        - **Aug 2025** · Started graduate studies in Computer Science at the University of Iowa, teaching CS 2230 Data Structures.
+        - **Apr 2025** · [FOGSense](https://hridoy100.github.io/FOGSense/): freezing-of-gait detection for Parkinson's using Gramian Angular Fields and federated learning.
+        - **Dec 2022** · Presented my first-author paper at [IEEE ICECE 2022](/event/icece-2022/).
+    design:
+      columns: '1'
+  - block: resume-awards
+    id: awards
+    content:
+      title: Awards & Honors
+      username: admin
   - block: collection
     id: talks
     content:
-      title: Events, Talks & Achievements
+      title: Talks
       count: 0
       filters:
         folders:
           - event
+        tags:
+          - Talk
     design:
       view: article-grid
       columns: 2

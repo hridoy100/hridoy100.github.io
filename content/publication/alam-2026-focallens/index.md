@@ -21,8 +21,6 @@ tags:
   - Large Language Models
   - Digital Humanities
 
-featured: true
-weight: 5
 
 links:
   - type: pdf
@@ -80,4 +78,9 @@ summary: FocalLens is an LLM-powered interactive visual interface that shows how
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+featured: true
+weight: 3
+badge: "First author"
+
 ---

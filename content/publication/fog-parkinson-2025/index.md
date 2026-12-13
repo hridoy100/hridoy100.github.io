@@ -20,8 +20,6 @@ tags:
   - Healthcare
   - Parkinson's Disease
   
-featured: true
-weight: 30
 
 links:
   - type: pdf
@@ -51,4 +49,8 @@ summary: Freezing of gait (FOG) is a debilitating symptom of Parkinson's disease
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+featured: true
+weight: 4
+
 ---

@@ -1,5 +1,5 @@
 ---
-title: 7th NSysS 2020
+title: 7th NSysS 2020 — 1st Runner-up, Poster
 
 event: BUET
 event_url: 
@@ -9,8 +9,8 @@ address:
   city: Dhaka
   country: Bangladesh
 
-summary: A Heuristic for Maximum Greedy Consensus Tree Problem
-abstract: ""
+summary: 1st runner-up in the poster competition for “A Heuristic for Maximum Greedy Consensus Tree Problem”, later published at IEEE ICECE 2022.
+abstract: "Presented a poster on a heuristic for the NP-hard Maximum Greedy Consensus Tree problem at the 7th National Systems Conference (NSysS 2020), placing 1st runner-up. The work was later published at the 12th IEEE ICECE."
 
 # Talk start and end times.
 #   End time can optionally be hidden by prefixing the line with `#`.
@@ -24,7 +24,10 @@ publishDate: '2020-11-09'
 authors:
   - admin
 
-tags: []
+tags:
+  - Talk
+  - Achievement
+  - Bioinformatics
 
 # Is this a featured talk? (true/false)
 featured: false

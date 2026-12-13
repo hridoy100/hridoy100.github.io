@@ -16,8 +16,6 @@ tags:
   - Bioinformatics
   - Undergraduate Thesis
   
-featured: true
-weight: 10
 
 
 links:
@@ -76,4 +74,9 @@ summary: A phylogenetic tree represents evolutionary relationships among species
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+featured: true
+weight: 5
+badge: "First author · IEEE ICECE ’22"
+
 ---

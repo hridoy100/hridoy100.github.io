@@ -25,7 +25,7 @@ authors:
   - admin
 
 tags:
-  - Achievement
+  - Talk
   - Conference
 
 # Is this a featured talk? (true/false)

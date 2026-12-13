@@ -24,7 +24,8 @@ publishDate: '2020-11-09'
 authors:
   - admin
 
-tags: []
+tags:
+  - Talk
 
 # Is this a featured talk? (true/false)
 featured: false

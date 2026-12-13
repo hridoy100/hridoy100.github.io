@@ -1,5 +1,5 @@
 ---
-title: National Science Olympiad — Medal & Award
+title: National Science Olympiad — Runner-up
 
 event: Bangladesh Academy of Sciences (BAS)
 event_url:
@@ -9,8 +9,8 @@ address:
   city: Dhaka
   country: Bangladesh
 
-summary: Awarded a medal at the National Science Olympiad organized by the Bangladesh Academy of Sciences.
-abstract: "Recognized at the National Science Olympiad organized by the Bangladesh Academy of Sciences (BAS). Competed against students from across the country, earning a medal and certificate presented at the national award ceremony for performance in science problem-solving."
+summary: Runner-up and medalist at the National Science Olympiad organized by the Bangladesh Academy of Sciences.
+abstract: "Recognized at the National Science Olympiad organized by the Bangladesh Academy of Sciences (BAS). Competed against students from across the country, placing runner-up and receiving a medal and certificate at the national award ceremony for performance in science problem-solving."
 
 # Talk start and end times.
 #   End time can optionally be hidden by prefixing the line with `#`.
@@ -41,7 +41,7 @@ slides: ""
 projects: []
 ---
 
-Awarded a **medal and certificate** at the **National Science Olympiad** organized by the **Bangladesh Academy of Sciences (BAS)**, one of the country's premier science competitions for young students.
+Placed **runner-up**, with a **medal and certificate**, at the **National Science Olympiad** organized by the **Bangladesh Academy of Sciences (BAS)**, one of the country's premier science competitions for young students.
 
 The award was presented on stage at the national ceremony by members of the academy.
 
