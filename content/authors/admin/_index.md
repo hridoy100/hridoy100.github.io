@@ -188,4 +188,6 @@ I'm a graduate researcher in Computer Science at the University of Iowa, working
 
 My most recent work is [FocalLens](https://arxiv.org/abs/2604.14456) ([live demo](https://focal-lens.github.io/)), an LLM-powered interface for analyzing whose perspective a story is told through. Before that I built [FOGSense](https://hridoy100.github.io/FOGSense/), which detects freezing of gait in Parkinson's patients from wearable sensors using federated learning, and a [gradient inversion attack](/project/gradient-inversion-attack/) that reconstructs private training data from federated learning updates. My **10+ publications** span ML, HCI and bioinformatics, with **[280+ citations](https://scholar.google.com/citations?user=hk_I6_IAAAAJ&hl=en)**.
 
+I also created [TypeToTeX](https://hridoy100.github.io/TypeToTeX/), an offline LaTeX editor for Windows, macOS and Linux with live PDF preview and AI help that runs on your own computer.
+
 Before grad school I spent five years building production software at REVE Systems and MarginEdge, most recently ML-driven automation tools for restaurant management. I also co-founded Sohopathi, a peer-learning platform.
