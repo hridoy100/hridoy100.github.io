@@ -92,6 +92,126 @@ section.blox-collection .mt-10.flex.justify-center {
   padding-bottom: 0.5rem !important;
 }
 
+/* Hero palette. Light theme: pale mint with dark ink. Dark theme: deep green
+   with near-white ink. Every ink color is at least 4.5:1 on every wave. */
+#section-resume-biography-3 {
+  --hero-bg: #f4fdf8;
+  --hero-wave-1: #e6f9ef;
+  --hero-wave-2: #d8f4e6;
+  --hero-wave-3: #c9eedc;
+  --hero-wave-4: #b9e7d1;
+  --hero-wave-5: #a9dfc6;
+  --hero-ink: #0b2a20;
+  --hero-ink-soft: #1f4437;
+  --hero-accent: #04593f;
+  --hero-panel: rgb(255 255 255 / 0.6);
+  --hero-line: rgb(4 89 63 / 0.28);
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+.dark #section-resume-biography-3 {
+  --hero-bg: #03130e;
+  --hero-wave-1: #041b14;
+  --hero-wave-2: #05241b;
+  --hero-wave-3: #062d22;
+  --hero-wave-4: #07372a;
+  --hero-wave-5: #084132;
+  --hero-ink: #ffffff;
+  --hero-ink-soft: #dcefe6;
+  --hero-accent: #6ee7b7;
+  --hero-panel: rgb(0 0 0 / 0.28);
+  --hero-line: rgb(110 231 183 / 0.35);
+}
+
+/* Waves fill the whole section, so the biography block must not contain them. */
+#section-resume-biography-3 .resume-biography {
+  position: static;
+}
+.resume-biography .hero-content {
+  position: relative;
+  z-index: 1;
+}
+.hero-waves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-wave {
+  position: absolute;
+  inset: var(--wave-top) 0 0;
+  color: var(--wave-color);
+}
+/* Solid body below the moving crest (1px overlap hides the seam). */
+.hero-wave::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--wave-height) - 1px) 0 0;
+  background: currentColor;
+}
+.hero-wave svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max(200%, 2000px);
+  max-width: none;
+  height: var(--wave-height);
+  fill: currentColor;
+  animation: hero-wave-drift var(--wave-speed) linear infinite;
+  will-change: transform;
+}
+.hero-waves { --wave-height: clamp(90px, 11vw, 170px); }
+.hero-wave-1 { --wave-top: 2%;  --wave-color: var(--hero-wave-1); --wave-speed: 46s; }
+.hero-wave-2 { --wave-top: 20%; --wave-color: var(--hero-wave-2); --wave-speed: 38s; }
+.hero-wave-3 { --wave-top: 39%; --wave-color: var(--hero-wave-3); --wave-speed: 31s; }
+.hero-wave-4 { --wave-top: 58%; --wave-color: var(--hero-wave-4); --wave-speed: 25s; }
+.hero-wave-5 { --wave-top: 77%; --wave-color: var(--hero-wave-5); --wave-speed: 20s; }
+@keyframes hero-wave-drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wave svg { animation: none; }
+}
+
+/* Hero text colors, replacing the theme's mid-grays. */
+.resume-biography h1,
+.resume-biography h2,
+.resume-biography h3.text-xl,
+.resume-biography .bio-text,
+.resume-biography .bio-text :is(p, li, a, strong),
+.resume-biography .hero-edu-card p.text-xl {
+  color: var(--hero-ink) !important;
+}
+.resume-biography .space-y-3 > p.text-lg,
+.resume-biography .hero-edu-card p.mt-1 {
+  color: var(--hero-ink-soft) !important;
+}
+.resume-biography .space-y-3 > p.text-2xl,
+.resume-biography .hero-heading > div:first-child svg {
+  color: var(--hero-accent) !important;
+}
+.resume-biography .bio-text a {
+  text-decoration-color: var(--hero-accent);
+  text-underline-offset: 3px;
+}
+.resume-biography .hero-edu-card {
+  background: var(--hero-panel) !important;
+  border-color: var(--hero-line) !important;
+}
+.resume-biography .md\:col-span-4 .flex-wrap.gap-4 > a {
+  color: var(--hero-accent);
+  border-color: var(--hero-line);
+}
+/* White label on the button needs a deeper green than the theme gradient. */
+.resume-biography a.hero-cv {
+  background: #047857 !important;
+}
+.resume-biography a.hero-cv:hover {
+  background: #065f46 !important;
+}
+
 /* Name: one or two lines instead of a towering headline. */
 .resume-biography h1 {
   font-size: clamp(1.75rem, 2.3vw, 2.15rem) !important;
@@ -188,8 +308,8 @@ section.blox-collection .mt-10.flex.justify-center {
 .resume-biography .hero-highlight {
   margin: 0;
   border-radius: 0.85rem;
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid color-mix(in srgb, var(--color-primary-400) 30%, transparent);
+  background: var(--hero-panel);
+  border: 1px solid var(--hero-line);
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 .resume-biography .hero-highlight:hover {
@@ -212,12 +332,12 @@ section.blox-collection .mt-10.flex.justify-center {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--color-primary-300);
+  color: var(--hero-accent);
 }
 .resume-biography .hero-highlight-label {
   font-size: 0.8rem;
   line-height: 1.35;
-  color: rgb(255 255 255 / 0.75);
+  color: var(--hero-ink-soft);
 }
 .resume-biography .hero-highlight-label p {
   margin: 0;
@@ -272,7 +392,7 @@ section.blox-collection .mt-10.flex.justify-center {
 /* Interests: centred chips under the social icons. */
 .resume-biography .hero-interests {
   padding-top: 1rem;
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+  border-top: 1px solid var(--hero-line);
 }
 .resume-biography .hero-interests-title {
   display: inline-flex;
@@ -283,7 +403,7 @@ section.blox-collection .mt-10.flex.justify-center {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-primary-300);
+  color: var(--hero-accent);
 }
 .resume-biography .hero-chip {
   display: inline-block;
@@ -291,9 +411,9 @@ section.blox-collection .mt-10.flex.justify-center {
   font-size: 0.8rem;
   font-weight: 500;
   border-radius: 9999px;
-  color: var(--color-primary-100);
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid color-mix(in srgb, var(--color-primary-400) 35%, transparent);
+  color: var(--hero-ink);
+  background: var(--hero-panel);
+  border: 1px solid var(--hero-line);
   transition: background 0.2s, border-color 0.2s;
 }
 .resume-biography .hero-chip:hover {

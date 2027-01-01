@@ -21,20 +21,10 @@ sections:
         text: View CV
         url: https://drive.google.com/file/d/1SGuWPnwXd9jDxf1fGumMd1cwt3r36iRt/view?usp=sharing
     design:
-      css_class: dark
       avatar:
         size: large
         shape: circle
-      background:
-        color: emerald
-        image:
-          # Add your image background to `assets/media/`.
-          filename: stacked-peaks.svg
-          filters:
-            brightness: 1.0
-          size: cover
-          position: center
-          parallax: true
+      # The animated wave background lives in layouts/_partials/hero-waves.html
 #  - block: markdown
 #    content:
 #      title: '📚 My Research'
