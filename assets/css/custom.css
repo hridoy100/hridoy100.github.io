@@ -92,6 +92,92 @@ section.blox-collection .mt-10.flex.justify-center {
   padding-bottom: 0.5rem !important;
 }
 
+/* Background: the original green peaks, slightly muted, drifting to the right and gently rising and falling. */
+#section-resume-biography-3 {
+  position: relative;
+  overflow: hidden;
+  background: #122d23;
+}
+/* Peaks fill the whole section, so the biography block must not contain them. */
+#section-resume-biography-3 .resume-biography {
+  position: static;
+}
+.resume-biography .hero-content {
+  position: relative;
+  z-index: 1;
+}
+.hero-peaks {
+  --tile: max(100vw, 1000px); /* width of one copy of the 960-unit artwork */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-peak {
+  --crest-height: calc(var(--tile) * var(--crest) / 960);
+  position: absolute;
+  inset: var(--top) 0 -20px; /* extra depth, so rising never uncovers the bottom */
+  animation: hero-bob var(--bob) ease-in-out infinite alternate;
+}
+/* Solid color below the moving edge (1px overlap hides the seam). */
+.hero-peak::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--crest-height) - 1px) 0 0;
+  background: currentColor;
+}
+.hero-peak svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--tile) * 4);
+  max-width: none;
+  height: var(--crest-height);
+  fill: currentColor;
+  animation: hero-drift var(--speed) linear infinite;
+}
+.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 48s; --bob: 9s; color: #18392e; }
+.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 42s; --bob: 7.5s; color: #1d4438; }
+.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 36s; --bob: 8.5s; color: #234f43; }
+.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 30s; --bob: 7s; color: #295a4f; }
+@keyframes hero-drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes hero-bob {
+  from { transform: translateY(8px); }
+  to { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-peak,
+  .hero-peak svg { animation: none; }
+}
+
+/* The theme asks macOS for thinner letter rendering, which makes light text on dark look weak. */
+.resume-biography {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+/* Brighter text than the theme's grays, so it stands out on the green. */
+.resume-biography .bio-text,
+.resume-biography .bio-text :is(p, li, a, strong) {
+  color: #fff;
+}
+.resume-biography .space-y-3 > p.text-lg,
+.resume-biography .hero-edu-card p.mt-1,
+.resume-biography .md\:col-span-4 .flex-wrap.gap-4 > a {
+  color: #e3ede8;
+}
+.resume-biography .space-y-3 > p.text-2xl {
+  color: var(--color-primary-300);
+}
+.resume-biography a.hero-cv {
+  background: var(--color-primary-700);
+}
+.resume-biography a.hero-cv:hover {
+  background: var(--color-primary-800);
+}
+
 /* Name: one or two lines instead of a towering headline. */
 .resume-biography h1 {
   font-size: clamp(1.75rem, 2.3vw, 2.15rem) !important;
@@ -101,13 +187,13 @@ section.blox-collection .mt-10.flex.justify-center {
 }
 .resume-biography h1 + p,
 .resume-biography .space-y-3 > p.text-2xl {
-  font-size: 1.1rem !important;
+  font-size: 1.175rem !important;
 }
 .resume-biography .space-y-3 > :not(:first-child) {
   margin-top: 0.35rem !important;
 }
 .resume-biography .space-y-3 > p.text-lg {
-  font-size: 1rem !important;
+  font-size: 1.075rem !important;
 }
 
 /* Section headings inside the hero ("About Me", "Education", "Interests"). */
@@ -170,9 +256,28 @@ section.blox-collection .mt-10.flex.justify-center {
   margin-top: 0.2rem !important;
   margin-bottom: 0.2rem !important;
 }
+/* Keep an icon on the same line as the name after it. */
+.resume-biography .bio-text a:has(.project-icon) {
+  white-space: nowrap;
+}
+/* Project and company icons before their names in the bio ({{< project-icon >}} shortcode). */
+.resume-biography .bio-text img.project-icon {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin: 0 0.35em 0 0;
+  vertical-align: -0.28em;
+  border-radius: 0.3em;
+}
+/* Let the bio run as wide as the cards below it. */
+.resume-biography .prose:has(> .bio-text),
 .resume-biography .bio-text {
-  font-size: 1.05rem;
-  line-height: 1.6;
+  max-width: none !important;
+}
+.resume-biography .bio-text {
+  font-size: 1.175rem;
+  font-weight: 450;
+  line-height: 1.7;
 }
 
 /* Highlights strip: headline numbers between the bio and Education. */
@@ -215,9 +320,9 @@ section.blox-collection .mt-10.flex.justify-center {
   color: var(--color-primary-300);
 }
 .resume-biography .hero-highlight-label {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   line-height: 1.35;
-  color: rgb(255 255 255 / 0.75);
+  color: #e3ede8;
 }
 .resume-biography .hero-highlight-label p {
   margin: 0;
@@ -261,11 +366,11 @@ section.blox-collection .mt-10.flex.justify-center {
   transform: scale(1.06);
 }
 .resume-biography .hero-edu-card p.text-xl {
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   line-height: 1.35;
 }
 .resume-biography .hero-edu-card p.mt-1 {
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin-top: 0.15rem;
 }
 
@@ -279,7 +384,7 @@ section.blox-collection .mt-10.flex.justify-center {
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.6rem;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -288,7 +393,7 @@ section.blox-collection .mt-10.flex.justify-center {
 .resume-biography .hero-chip {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 500;
   border-radius: 9999px;
   color: var(--color-primary-100);
@@ -301,14 +406,18 @@ section.blox-collection .mt-10.flex.justify-center {
   border-color: var(--color-primary-400);
 }
 
-/* Avatar a bit smaller so the left column isn't taller than the right. */
+/* Profile photo: fills most of the left column. */
 .resume-biography .avatar-wrapper {
   position: relative;
-  width: 200px !important;
-  height: 200px !important;
-  max-width: 70vw;
-  max-height: 70vw;
+  width: min(100%, 250px) !important;
+  height: auto !important;
+  aspect-ratio: 1;
   margin-bottom: 0 !important;
+}
+@media (min-width: 1024px) {
+  .resume-biography .avatar-wrapper {
+    width: min(100%, 350px) !important;
+  }
 }
 .resume-biography .avatar-wrapper img.avatar {
   width: 100% !important;
@@ -316,8 +425,8 @@ section.blox-collection .mt-10.flex.justify-center {
 }
 .resume-biography .avatar-wrapper .avatar-emoji {
   position: absolute;
-  right: 4%;
-  bottom: 4%;
+  right: 7%;
+  bottom: 7%;
   width: 2.6rem;
   height: 2.6rem;
   display: grid;

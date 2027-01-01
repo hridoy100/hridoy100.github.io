@@ -23,18 +23,9 @@ sections:
     design:
       css_class: dark
       avatar:
-        size: large
+        size: xl
         shape: circle
-      background:
-        color: emerald
-        image:
-          # Add your image background to `assets/media/`.
-          filename: stacked-peaks.svg
-          filters:
-            brightness: 1.0
-          size: cover
-          position: center
-          parallax: true
+      # The moving green background lives in layouts/_partials/hero-peaks.html
 #  - block: markdown
 #    content:
 #      title: '📚 My Research'
