@@ -1,6 +1,6 @@
 /* ==========================================================================
    Site customizations on top of Hugo Blox (blox-tailwind v0.10).
-   Colors use the theme's primary palette (emerald) via --color-primary-*.
+   Colors use the theme's primary palette (indigo) via --color-primary-*.
    ========================================================================== */
 
 /* ---------- Homepage section spacing ---------- */
@@ -30,7 +30,7 @@ section.blox-collection {
 }
 
 /* Divider between consecutive collection sections: a hairline that fades
-   out at both ends, broken at the centre by a small emerald diamond. */
+   out at both ends, broken at the centre by a small indigo diamond. */
 section.blox-collection + section.blox-collection {
   --divider-line: color-mix(in srgb, var(--color-primary-600) 45%, transparent);
   --divider-dot: var(--color-primary-600);
@@ -92,39 +92,28 @@ section.blox-collection .mt-10.flex.justify-center {
   padding-bottom: 0.5rem !important;
 }
 
-/* Hero palette. Light theme: pale mint with dark ink. Dark theme: deep green
-   with near-white ink. Every ink color is at least 4.5:1 on every wave. */
+/* Hero palette. The ground matches the page, so the section has no hard edge. */
 #section-resume-biography-3 {
-  --hero-bg: #f4fdf8;
-  --hero-wave-1: #e6f9ef;
-  --hero-wave-2: #d8f4e6;
-  --hero-wave-3: #c9eedc;
-  --hero-wave-4: #b9e7d1;
-  --hero-wave-5: #a9dfc6;
-  --hero-ink: #0b2a20;
-  --hero-ink-soft: #1f4437;
-  --hero-accent: #04593f;
-  --hero-panel: rgb(255 255 255 / 0.6);
-  --hero-line: rgb(4 89 63 / 0.28);
+  --hero-bg: #ffffff;
+  --hero-ink: #111827;
+  --hero-ink-soft: #374151;
+  --hero-accent: #4338ca;
+  --hero-panel: rgb(255 255 255 / 0.84);
+  --hero-line: rgb(17 24 39 / 0.16);
   position: relative;
   overflow: hidden;
   background: var(--hero-bg);
 }
 .dark #section-resume-biography-3 {
-  --hero-bg: #03130e;
-  --hero-wave-1: #041b14;
-  --hero-wave-2: #05241b;
-  --hero-wave-3: #062d22;
-  --hero-wave-4: #07372a;
-  --hero-wave-5: #084132;
+  --hero-bg: var(--color-hb-dark);
   --hero-ink: #ffffff;
-  --hero-ink-soft: #dcefe6;
-  --hero-accent: #6ee7b7;
-  --hero-panel: rgb(0 0 0 / 0.28);
-  --hero-line: rgb(110 231 183 / 0.35);
+  --hero-ink-soft: #e2e5ea;
+  --hero-accent: #a5b4fc;
+  --hero-panel: rgb(23 24 28 / 0.82);
+  --hero-line: rgb(255 255 255 / 0.2);
 }
 
-/* Waves fill the whole section, so the biography block must not contain them. */
+/* Ribbons fill the whole section, so the biography block must not contain them. */
 #section-resume-biography-3 .resume-biography {
   position: static;
 }
@@ -132,47 +121,40 @@ section.blox-collection .mt-10.flex.justify-center {
   position: relative;
   z-index: 1;
 }
-.hero-waves {
+.hero-ribbons {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-.hero-wave {
-  position: absolute;
-  inset: var(--wave-top) 0 0;
-  color: var(--wave-color);
+
+/* Soft veil of the ground color behind text, so the lines never compete with it. */
+.resume-biography :is(.hero-block, .space-y-3, .hero-interests, .hero-edu-heading) {
+  position: relative;
+  isolation: isolate;
 }
-/* Solid body below the moving crest (1px overlap hides the seam). */
-.hero-wave::after {
+.resume-biography :is(.hero-block, .space-y-3, .hero-interests, .hero-edu-heading)::before {
   content: "";
   position: absolute;
-  inset: calc(var(--wave-height) - 1px) 0 0;
-  background: currentColor;
+  inset: -14px -22px;
+  z-index: -1;
+  margin: 0 !important;
+  border-radius: 40px;
+  background: var(--hero-bg);
+  opacity: 0.78;
+  filter: blur(18px);
 }
-.hero-wave svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: max(200%, 2000px);
-  max-width: none;
-  height: var(--wave-height);
-  fill: currentColor;
-  animation: hero-wave-drift var(--wave-speed) linear infinite;
-  will-change: transform;
+.resume-biography .hero-interests::before {
+  inset: 2px 10% 0;
+  opacity: 0.85;
+  filter: blur(12px);
 }
-.hero-waves { --wave-height: clamp(90px, 11vw, 170px); }
-.hero-wave-1 { --wave-top: 2%;  --wave-color: var(--hero-wave-1); --wave-speed: 46s; }
-.hero-wave-2 { --wave-top: 20%; --wave-color: var(--hero-wave-2); --wave-speed: 38s; }
-.hero-wave-3 { --wave-top: 39%; --wave-color: var(--hero-wave-3); --wave-speed: 31s; }
-.hero-wave-4 { --wave-top: 58%; --wave-color: var(--hero-wave-4); --wave-speed: 25s; }
-.hero-wave-5 { --wave-top: 77%; --wave-color: var(--hero-wave-5); --wave-speed: 20s; }
-@keyframes hero-wave-drift {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-wave svg { animation: none; }
+.resume-biography .hero-edu-heading::before {
+  inset: -4px auto -4px -12px;
+  width: 15rem;
+  opacity: 0.85;
+  filter: blur(12px);
 }
 
 /* Hero text colors, replacing the theme's mid-grays. */
@@ -204,12 +186,14 @@ section.blox-collection .mt-10.flex.justify-center {
   color: var(--hero-accent);
   border-color: var(--hero-line);
 }
-/* White label on the button needs a deeper green than the theme gradient. */
+.resume-biography .hero-heading > div:first-child {
+  background: color-mix(in srgb, var(--hero-accent) 15%, transparent) !important;
+}
 .resume-biography a.hero-cv {
-  background: #047857 !important;
+  background: var(--color-primary-700) !important;
 }
 .resume-biography a.hero-cv:hover {
-  background: #065f46 !important;
+  background: var(--color-primary-800) !important;
 }
 
 /* Name: one or two lines instead of a towering headline. */

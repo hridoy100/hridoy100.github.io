@@ -24,7 +24,7 @@ sections:
       avatar:
         size: large
         shape: circle
-      # The animated wave background lives in layouts/_partials/hero-waves.html
+      # The animated ribbon background lives in layouts/_partials/hero-ribbons.html
 #  - block: markdown
 #    content:
 #      title: '📚 My Research'
