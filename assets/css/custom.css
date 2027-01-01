@@ -250,6 +250,15 @@ section.blox-collection .mt-10.flex.justify-center {
   margin-top: 0.2rem !important;
   margin-bottom: 0.2rem !important;
 }
+/* Project icons before their names in the bio ({{< project-icon >}} shortcode). */
+.resume-biography .bio-text img.project-icon {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin: 0 0.35em 0 0;
+  vertical-align: -0.28em;
+  border-radius: 0.3em;
+}
 /* Let the bio run as wide as the cards below it. */
 .resume-biography .prose:has(> .bio-text),
 .resume-biography .bio-text {
