@@ -136,10 +136,10 @@ section.blox-collection .mt-10.flex.justify-center {
   fill: currentColor;
   animation: hero-drift var(--speed) linear infinite;
 }
-.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 48s; --bob: 9s; color: #18392e; }
-.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 42s; --bob: 7.5s; color: #1d4438; }
-.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 36s; --bob: 8.5s; color: #234f43; }
-.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 30s; --bob: 7s; color: #295a4f; }
+.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 84s; --bob: 14s; color: #18392e; }
+.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 74s; --bob: 12s; color: #1d4438; }
+.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 64s; --bob: 13s; color: #234f43; }
+.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 54s; --bob: 11s; color: #295a4f; }
 @keyframes hero-drift {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
