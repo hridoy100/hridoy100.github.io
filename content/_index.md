@@ -21,10 +21,11 @@ sections:
         text: View CV
         url: https://drive.google.com/file/d/1SGuWPnwXd9jDxf1fGumMd1cwt3r36iRt/view?usp=sharing
     design:
+      css_class: dark
       avatar:
         size: large
         shape: circle
-      # The faint moving lines live in layouts/_partials/hero-lines.html
+      # The moving green background lives in layouts/_partials/hero-peaks.html
 #  - block: markdown
 #    content:
 #      title: '📚 My Research'

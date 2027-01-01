@@ -92,26 +92,13 @@ section.blox-collection .mt-10.flex.justify-center {
   padding-bottom: 0.5rem !important;
 }
 
-/* Hero palette: the page's own background, neutral text, one muted green accent. */
+/* Background: the original green peaks, slightly muted, drifting slowly to the right. */
 #section-resume-biography-3 {
-  --hero-bg: #ffffff;
-  --hero-ink: #1f2328;
-  --hero-ink-soft: #4b5563;
-  --hero-accent: #065f46;
-  --hero-line: #e2e5e9;
   position: relative;
   overflow: hidden;
-  background: var(--hero-bg);
+  background: #122d23;
 }
-.dark #section-resume-biography-3 {
-  --hero-bg: var(--color-hb-dark);
-  --hero-ink: #f3f4f6;
-  --hero-ink-soft: #b6bcc6;
-  --hero-accent: #86cdb0;
-  --hero-line: #33363d;
-}
-
-/* Lines are placed against the whole section, so the biography block must not contain them. */
+/* Peaks fill the whole section, so the biography block must not contain them. */
 #section-resume-biography-3 .resume-biography {
   position: static;
 }
@@ -119,93 +106,65 @@ section.blox-collection .mt-10.flex.justify-center {
   position: relative;
   z-index: 1;
 }
-.hero-lines {
+.hero-peaks {
+  --tile: max(100vw, 1000px); /* width of one copy of the 960-unit artwork */
   position: absolute;
-  inset: auto 0 0;
-  height: 240px;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
-.hero-lines svg {
+.hero-peak {
+  --crest-height: calc(var(--tile) * var(--crest) / 960);
+  position: absolute;
+  inset: var(--top) 0 0;
+}
+/* Solid color below the moving edge (1px overlap hides the seam). */
+.hero-peak::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--crest-height) - 1px) 0 0;
+  background: currentColor;
+}
+.hero-peak svg {
   position: absolute;
   top: 0;
   left: 0;
-  width: max(200%, 2000px);
+  width: calc(var(--tile) * 4);
   max-width: none;
-  height: 100%;
-  fill: none;
-  stroke: var(--hero-accent);
-  stroke-width: 1;
-  opacity: 0.2;
-  animation: hero-drift 90s linear infinite;
+  height: var(--crest-height);
+  fill: currentColor;
+  animation: hero-drift var(--speed) linear infinite;
 }
-.hero-lines path {
-  vector-effect: non-scaling-stroke;
-}
-/* Slightly different speeds, so the lines slowly spread and close. */
-.hero-lines svg:nth-child(2) { animation-duration: 96s; }
-.hero-lines svg:nth-child(3) { animation-duration: 102s; }
-.hero-lines svg:nth-child(4) { animation-duration: 108s; }
-.hero-lines svg:nth-child(5) { animation-duration: 114s; }
+.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 150s; color: #17362c; }
+.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 135s; color: #1c3f35; }
+.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 120s; color: #21483f; }
+.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 105s; color: #26524a; }
 @keyframes hero-drift {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-lines svg { animation: none; }
+  .hero-peak svg { animation: none; }
 }
 
-/* Hero text colors, replacing the theme's mid-grays. */
-.resume-biography :is(h1, h2, h3.text-xl),
+/* Brighter text than the theme's grays, so it stands out on the green. */
 .resume-biography .bio-text,
-.resume-biography .bio-text :is(p, li, a, strong),
-.resume-biography .hero-edu-card p.text-xl {
-  color: var(--hero-ink) !important;
+.resume-biography .bio-text :is(p, li, a, strong) {
+  color: #fff;
 }
 .resume-biography .space-y-3 > p.text-lg,
-.resume-biography .hero-edu-card p.mt-1 {
-  color: var(--hero-ink-soft) !important;
+.resume-biography .hero-edu-card p.mt-1,
+.resume-biography .md\:col-span-4 .flex-wrap.gap-4 > a {
+  color: #e3ede8;
 }
 .resume-biography .space-y-3 > p.text-2xl {
-  color: var(--hero-accent) !important;
-  font-weight: 500;
-}
-.resume-biography .bio-text a {
-  text-decoration-color: var(--hero-accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-/* Flat, quiet controls and cards: hairline borders, no shadows or gradients. */
-.resume-biography .hero-heading > div:first-child {
-  display: none;
-}
-.resume-biography .hero-edu-card {
-  background: var(--hero-bg) !important;
-  border-color: var(--hero-line) !important;
-  box-shadow: none !important;
-}
-.resume-biography .md\:col-span-4 .flex-wrap.gap-4 > a {
-  color: var(--hero-ink-soft);
-  background: var(--hero-bg);
-  border-color: var(--hero-line);
-  box-shadow: none;
-}
-.resume-biography .md\:col-span-4 .flex-wrap.gap-4 > a:hover {
-  color: var(--hero-accent);
+  color: var(--color-primary-300);
 }
 .resume-biography a.hero-cv {
-  color: var(--hero-accent);
-  background: var(--hero-bg) !important;
-  border: 1px solid var(--hero-accent);
-  box-shadow: none !important;
+  background: var(--color-primary-700);
 }
 .resume-biography a.hero-cv:hover {
-  color: var(--hero-bg);
-  background: var(--hero-accent) !important;
-}
-.resume-biography img.avatar {
-  box-shadow: none !important;
+  background: var(--color-primary-800);
 }
 
 /* Name: one or two lines instead of a towering headline. */
@@ -304,8 +263,8 @@ section.blox-collection .mt-10.flex.justify-center {
 .resume-biography .hero-highlight {
   margin: 0;
   border-radius: 0.85rem;
-  background: var(--hero-bg);
-  border: 1px solid var(--hero-line);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid color-mix(in srgb, var(--color-primary-400) 30%, transparent);
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 .resume-biography .hero-highlight:hover {
@@ -328,12 +287,12 @@ section.blox-collection .mt-10.flex.justify-center {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--hero-ink);
+  color: var(--color-primary-300);
 }
 .resume-biography .hero-highlight-label {
   font-size: 0.8rem;
   line-height: 1.35;
-  color: var(--hero-ink-soft);
+  color: #e3ede8;
 }
 .resume-biography .hero-highlight-label p {
   margin: 0;
@@ -388,7 +347,7 @@ section.blox-collection .mt-10.flex.justify-center {
 /* Interests: centred chips under the social icons. */
 .resume-biography .hero-interests {
   padding-top: 1rem;
-  border-top: 1px solid var(--hero-line);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
 }
 .resume-biography .hero-interests-title {
   display: inline-flex;
@@ -399,7 +358,7 @@ section.blox-collection .mt-10.flex.justify-center {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--hero-accent);
+  color: var(--color-primary-300);
 }
 .resume-biography .hero-chip {
   display: inline-block;
@@ -407,9 +366,9 @@ section.blox-collection .mt-10.flex.justify-center {
   font-size: 0.8rem;
   font-weight: 500;
   border-radius: 9999px;
-  color: var(--hero-ink);
-  background: var(--hero-bg);
-  border: 1px solid var(--hero-line);
+  color: var(--color-primary-100);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid color-mix(in srgb, var(--color-primary-400) 35%, transparent);
   transition: background 0.2s, border-color 0.2s;
 }
 .resume-biography .hero-chip:hover {
