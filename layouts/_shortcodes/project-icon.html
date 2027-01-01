@@ -1,4 +1,4 @@
-{{- /* Small icon before a project name: {{< project-icon "name.svg" >}}, from assets/media/projects/. Decorative, so alt is empty. */ -}}
+{{- /* Small icon before a project or company name: {{< project-icon "name.svg" >}}, from assets/media/projects/. Decorative, so alt is empty. */ -}}
 {{- $file := .Get 0 -}}
 {{- with resources.Get (path.Join "media/projects" $file) -}}
 <img class="project-icon" src="{{ .RelPermalink }}" alt="" width="24" height="24">&#8288;

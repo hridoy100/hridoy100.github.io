@@ -190,4 +190,4 @@ My most recent work is [{{< project-icon "focallens.svg" >}}FocalLens](https://a
 
 I also created [{{< project-icon "typetotex.svg" >}}TypeToTeX](https://hridoy100.github.io/TypeToTeX/), an offline LaTeX editor for Windows, macOS, Linux and Browser Extension with live PDF preview and AI help that runs on your own computer.
 
-Before grad school I spent five years building production software at [REVE Systems](https://www.revesoft.com/) and [MarginEdge](https://www.marginedge.com/), most recently ML-driven automation tools for restaurant management. I also co-founded Sohopathi, a peer-learning platform.
+Before grad school I spent five years building production software at [{{< project-icon "reve-systems.png" >}}REVE Systems](https://www.revesoft.com/) and [{{< project-icon "marginedge.png" >}}MarginEdge](https://www.marginedge.com/), most recently ML-driven automation tools for restaurant management. I also co-founded Sohopathi, a peer-learning platform.

@@ -92,7 +92,7 @@ section.blox-collection .mt-10.flex.justify-center {
   padding-bottom: 0.5rem !important;
 }
 
-/* Background: the original green peaks, slightly muted, drifting slowly to the right. */
+/* Background: the original green peaks, slightly muted, drifting to the right and gently rising and falling. */
 #section-resume-biography-3 {
   position: relative;
   overflow: hidden;
@@ -116,7 +116,8 @@ section.blox-collection .mt-10.flex.justify-center {
 .hero-peak {
   --crest-height: calc(var(--tile) * var(--crest) / 960);
   position: absolute;
-  inset: var(--top) 0 0;
+  inset: var(--top) 0 -20px; /* extra depth, so rising never uncovers the bottom */
+  animation: hero-bob var(--bob) ease-in-out infinite alternate;
 }
 /* Solid color below the moving edge (1px overlap hides the seam). */
 .hero-peak::after {
@@ -135,15 +136,20 @@ section.blox-collection .mt-10.flex.justify-center {
   fill: currentColor;
   animation: hero-drift var(--speed) linear infinite;
 }
-.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 150s; color: #153228; }
-.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 135s; color: #18382f; }
-.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 120s; color: #1b3e35; }
-.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 105s; color: #1f443b; }
+.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 48s; --bob: 9s; color: #18392e; }
+.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 42s; --bob: 7.5s; color: #1d4438; }
+.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 36s; --bob: 8.5s; color: #234f43; }
+.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 30s; --bob: 7s; color: #295a4f; }
 @keyframes hero-drift {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
+@keyframes hero-bob {
+  from { transform: translateY(8px); }
+  to { transform: translateY(-14px); }
+}
 @media (prefers-reduced-motion: reduce) {
+  .hero-peak,
   .hero-peak svg { animation: none; }
 }
 
@@ -250,7 +256,11 @@ section.blox-collection .mt-10.flex.justify-center {
   margin-top: 0.2rem !important;
   margin-bottom: 0.2rem !important;
 }
-/* Project icons before their names in the bio ({{< project-icon >}} shortcode). */
+/* Keep an icon on the same line as the name after it. */
+.resume-biography .bio-text a:has(.project-icon) {
+  white-space: nowrap;
+}
+/* Project and company icons before their names in the bio ({{< project-icon >}} shortcode). */
 .resume-biography .bio-text img.project-icon {
   display: inline-block;
   width: 1.3em;
