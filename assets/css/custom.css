@@ -135,10 +135,10 @@ section.blox-collection .mt-10.flex.justify-center {
   fill: currentColor;
   animation: hero-drift var(--speed) linear infinite;
 }
-.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 150s; color: #17362c; }
-.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 135s; color: #1c3f35; }
-.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 120s; color: #21483f; }
-.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 105s; color: #26524a; }
+.hero-peak-1 { --top: 18.9%; --crest: 70; --speed: 150s; color: #153228; }
+.hero-peak-2 { --top: 26.9%; --crest: 92; --speed: 135s; color: #18382f; }
+.hero-peak-3 { --top: 41.9%; --crest: 108; --speed: 120s; color: #1b3e35; }
+.hero-peak-4 { --top: 63.9%; --crest: 102; --speed: 105s; color: #1f443b; }
 @keyframes hero-drift {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
@@ -147,6 +147,11 @@ section.blox-collection .mt-10.flex.justify-center {
   .hero-peak svg { animation: none; }
 }
 
+/* The theme asks macOS for thinner letter rendering, which makes light text on dark look weak. */
+.resume-biography {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
 /* Brighter text than the theme's grays, so it stands out on the green. */
 .resume-biography .bio-text,
 .resume-biography .bio-text :is(p, li, a, strong) {
@@ -176,13 +181,13 @@ section.blox-collection .mt-10.flex.justify-center {
 }
 .resume-biography h1 + p,
 .resume-biography .space-y-3 > p.text-2xl {
-  font-size: 1.1rem !important;
+  font-size: 1.175rem !important;
 }
 .resume-biography .space-y-3 > :not(:first-child) {
   margin-top: 0.35rem !important;
 }
 .resume-biography .space-y-3 > p.text-lg {
-  font-size: 1rem !important;
+  font-size: 1.075rem !important;
 }
 
 /* Section headings inside the hero ("About Me", "Education", "Interests"). */
@@ -246,8 +251,9 @@ section.blox-collection .mt-10.flex.justify-center {
   margin-bottom: 0.2rem !important;
 }
 .resume-biography .bio-text {
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 1.175rem;
+  font-weight: 450;
+  line-height: 1.7;
 }
 
 /* Highlights strip: headline numbers between the bio and Education. */
@@ -290,7 +296,7 @@ section.blox-collection .mt-10.flex.justify-center {
   color: var(--color-primary-300);
 }
 .resume-biography .hero-highlight-label {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   line-height: 1.35;
   color: #e3ede8;
 }
@@ -336,11 +342,11 @@ section.blox-collection .mt-10.flex.justify-center {
   transform: scale(1.06);
 }
 .resume-biography .hero-edu-card p.text-xl {
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   line-height: 1.35;
 }
 .resume-biography .hero-edu-card p.mt-1 {
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin-top: 0.15rem;
 }
 
@@ -354,7 +360,7 @@ section.blox-collection .mt-10.flex.justify-center {
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.6rem;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -363,7 +369,7 @@ section.blox-collection .mt-10.flex.justify-center {
 .resume-biography .hero-chip {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  font-size: 0.8rem;
+  font-size: 0.925rem;
   font-weight: 500;
   border-radius: 9999px;
   color: var(--color-primary-100);
