@@ -1,6 +1,6 @@
 /* ==========================================================================
    Site customizations on top of Hugo Blox (blox-tailwind v0.10).
-   Colors use the theme's primary palette (indigo) via --color-primary-*.
+   Colors use the theme's primary palette (emerald) via --color-primary-*.
    ========================================================================== */
 
 /* ---------- Homepage section spacing ---------- */
@@ -30,7 +30,7 @@ section.blox-collection {
 }
 
 /* Divider between consecutive collection sections: a hairline that fades
-   out at both ends, broken at the centre by a small indigo diamond. */
+   out at both ends, broken at the centre by a small emerald diamond. */
 section.blox-collection + section.blox-collection {
   --divider-line: color-mix(in srgb, var(--color-primary-600) 45%, transparent);
   --divider-dot: var(--color-primary-600);
@@ -92,28 +92,26 @@ section.blox-collection .mt-10.flex.justify-center {
   padding-bottom: 0.5rem !important;
 }
 
-/* Hero palette. The ground matches the page, so the section has no hard edge. */
+/* Hero palette: the page's own background, neutral text, one muted green accent. */
 #section-resume-biography-3 {
   --hero-bg: #ffffff;
-  --hero-ink: #111827;
-  --hero-ink-soft: #374151;
-  --hero-accent: #4338ca;
-  --hero-panel: rgb(255 255 255 / 0.84);
-  --hero-line: rgb(17 24 39 / 0.16);
+  --hero-ink: #1f2328;
+  --hero-ink-soft: #4b5563;
+  --hero-accent: #065f46;
+  --hero-line: #e2e5e9;
   position: relative;
   overflow: hidden;
   background: var(--hero-bg);
 }
 .dark #section-resume-biography-3 {
   --hero-bg: var(--color-hb-dark);
-  --hero-ink: #ffffff;
-  --hero-ink-soft: #e2e5ea;
-  --hero-accent: #a5b4fc;
-  --hero-panel: rgb(23 24 28 / 0.82);
-  --hero-line: rgb(255 255 255 / 0.2);
+  --hero-ink: #f3f4f6;
+  --hero-ink-soft: #b6bcc6;
+  --hero-accent: #86cdb0;
+  --hero-line: #33363d;
 }
 
-/* Ribbons fill the whole section, so the biography block must not contain them. */
+/* Lines are placed against the whole section, so the biography block must not contain them. */
 #section-resume-biography-3 .resume-biography {
   position: static;
 }
@@ -121,46 +119,44 @@ section.blox-collection .mt-10.flex.justify-center {
   position: relative;
   z-index: 1;
 }
-.hero-ribbons {
+.hero-lines {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: auto 0 0;
+  height: 240px;
+  overflow: hidden;
   pointer-events: none;
 }
-
-/* Soft veil of the ground color behind text, so the lines never compete with it. */
-.resume-biography :is(.hero-block, .space-y-3, .hero-interests, .hero-edu-heading) {
-  position: relative;
-  isolation: isolate;
-}
-.resume-biography :is(.hero-block, .space-y-3, .hero-interests, .hero-edu-heading)::before {
-  content: "";
+.hero-lines svg {
   position: absolute;
-  inset: -14px -22px;
-  z-index: -1;
-  margin: 0 !important;
-  border-radius: 40px;
-  background: var(--hero-bg);
-  opacity: 0.78;
-  filter: blur(18px);
+  top: 0;
+  left: 0;
+  width: max(200%, 2000px);
+  max-width: none;
+  height: 100%;
+  fill: none;
+  stroke: var(--hero-accent);
+  stroke-width: 1;
+  opacity: 0.2;
+  animation: hero-drift 90s linear infinite;
 }
-.resume-biography .hero-interests::before {
-  inset: 2px 10% 0;
-  opacity: 0.85;
-  filter: blur(12px);
+.hero-lines path {
+  vector-effect: non-scaling-stroke;
 }
-.resume-biography .hero-edu-heading::before {
-  inset: -4px auto -4px -12px;
-  width: 15rem;
-  opacity: 0.85;
-  filter: blur(12px);
+/* Slightly different speeds, so the lines slowly spread and close. */
+.hero-lines svg:nth-child(2) { animation-duration: 96s; }
+.hero-lines svg:nth-child(3) { animation-duration: 102s; }
+.hero-lines svg:nth-child(4) { animation-duration: 108s; }
+.hero-lines svg:nth-child(5) { animation-duration: 114s; }
+@keyframes hero-drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-lines svg { animation: none; }
 }
 
 /* Hero text colors, replacing the theme's mid-grays. */
-.resume-biography h1,
-.resume-biography h2,
-.resume-biography h3.text-xl,
+.resume-biography :is(h1, h2, h3.text-xl),
 .resume-biography .bio-text,
 .resume-biography .bio-text :is(p, li, a, strong),
 .resume-biography .hero-edu-card p.text-xl {
@@ -170,30 +166,46 @@ section.blox-collection .mt-10.flex.justify-center {
 .resume-biography .hero-edu-card p.mt-1 {
   color: var(--hero-ink-soft) !important;
 }
-.resume-biography .space-y-3 > p.text-2xl,
-.resume-biography .hero-heading > div:first-child svg {
+.resume-biography .space-y-3 > p.text-2xl {
   color: var(--hero-accent) !important;
+  font-weight: 500;
 }
 .resume-biography .bio-text a {
   text-decoration-color: var(--hero-accent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+
+/* Flat, quiet controls and cards: hairline borders, no shadows or gradients. */
+.resume-biography .hero-heading > div:first-child {
+  display: none;
+}
 .resume-biography .hero-edu-card {
-  background: var(--hero-panel) !important;
+  background: var(--hero-bg) !important;
   border-color: var(--hero-line) !important;
+  box-shadow: none !important;
 }
 .resume-biography .md\:col-span-4 .flex-wrap.gap-4 > a {
-  color: var(--hero-accent);
+  color: var(--hero-ink-soft);
+  background: var(--hero-bg);
   border-color: var(--hero-line);
+  box-shadow: none;
 }
-.resume-biography .hero-heading > div:first-child {
-  background: color-mix(in srgb, var(--hero-accent) 15%, transparent) !important;
+.resume-biography .md\:col-span-4 .flex-wrap.gap-4 > a:hover {
+  color: var(--hero-accent);
 }
 .resume-biography a.hero-cv {
-  background: var(--color-primary-700) !important;
+  color: var(--hero-accent);
+  background: var(--hero-bg) !important;
+  border: 1px solid var(--hero-accent);
+  box-shadow: none !important;
 }
 .resume-biography a.hero-cv:hover {
-  background: var(--color-primary-800) !important;
+  color: var(--hero-bg);
+  background: var(--hero-accent) !important;
+}
+.resume-biography img.avatar {
+  box-shadow: none !important;
 }
 
 /* Name: one or two lines instead of a towering headline. */
@@ -292,7 +304,7 @@ section.blox-collection .mt-10.flex.justify-center {
 .resume-biography .hero-highlight {
   margin: 0;
   border-radius: 0.85rem;
-  background: var(--hero-panel);
+  background: var(--hero-bg);
   border: 1px solid var(--hero-line);
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
@@ -316,7 +328,7 @@ section.blox-collection .mt-10.flex.justify-center {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: var(--hero-accent);
+  color: var(--hero-ink);
 }
 .resume-biography .hero-highlight-label {
   font-size: 0.8rem;
@@ -396,7 +408,7 @@ section.blox-collection .mt-10.flex.justify-center {
   font-weight: 500;
   border-radius: 9999px;
   color: var(--hero-ink);
-  background: var(--hero-panel);
+  background: var(--hero-bg);
   border: 1px solid var(--hero-line);
   transition: background 0.2s, border-color 0.2s;
 }

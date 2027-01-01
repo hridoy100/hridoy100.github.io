@@ -1,5 +1,0 @@
-{{- /* Animated hero background. Drawing: assets/js/hero-ribbons.js. Styles: .hero-ribbons in assets/css/custom.css. */ -}}
-<canvas class="hero-ribbons" aria-hidden="true"></canvas>
-{{ with resources.Get "js/hero-ribbons.js" | minify | fingerprint }}
-<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{ end }}

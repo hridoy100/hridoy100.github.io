@@ -24,7 +24,7 @@ sections:
       avatar:
         size: large
         shape: circle
-      # The animated ribbon background lives in layouts/_partials/hero-ribbons.html
+      # The faint moving lines live in layouts/_partials/hero-lines.html
 #  - block: markdown
 #    content:
 #      title: '📚 My Research'
