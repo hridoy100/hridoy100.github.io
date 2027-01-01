@@ -23,7 +23,7 @@ sections:
     design:
       css_class: dark
       avatar:
-        size: large
+        size: xl
         shape: circle
       # The moving green background lives in layouts/_partials/hero-peaks.html
 #  - block: markdown
