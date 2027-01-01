@@ -184,7 +184,7 @@ awards:
 
 ---
 
-I'm a graduate researcher in Computer Science at the University of Iowa, working on machine learning and the people who use it.
+I'm a graduate researcher in Computer Science at the University of Iowa, working on Artificial Intelligence and the people who use it for information visualization.
 
 My most recent work is [{{< project-icon "focallens.svg" >}}FocalLens](https://arxiv.org/abs/2604.14456) ([live demo](https://focal-lens.github.io/)), an LLM-powered interface for analyzing whose perspective a story is told through. Before that I built [{{< project-icon "fogsense.png" >}}FOGSense](https://hridoy100.github.io/FOGSense/), which detects freezing of gait in Parkinson's patients from wearable sensors using federated learning, and a [gradient inversion attack](/project/gradient-inversion-attack/) that reconstructs private training data from federated learning updates. My **10+ publications** span ML, HCI and bioinformatics, with **[280+ citations](https://scholar.google.com/citations?user=hk_I6_IAAAAJ&hl=en)**.
 
